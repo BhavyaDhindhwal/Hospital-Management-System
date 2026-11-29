@@ -1,70 +1,95 @@
-# CarePoint – Hospital Management System
+Hospital Management System
+A full-stack Hospital Management System developed as an academic
+project. It provides an Admin portal for managing hospital workflows
+using a React frontend, Node.js/Express backend, and MySQL database.
+Project Overview
+Project type: Academic full-stack application
+Frontend: React + Vite
+Backend: Node.js + Express
+Database: MySQL
+Backend local URL: http://localhost:5000\
+Frontend local URL: Vite displays the frontend URL when started
+(currently configured for port 5174).
+Modules
+- Authentication
+- Admin Dashboard
+- Patient Management
+- Department Management
+- Doctor Management
+- Appointment Management
+- Medical Records Management
+- Prescription Management
+- Billing Management
+- Room & Admission Management
+- Pharmacy / Medicine Management
+Technology Stack
+Frontend
+- React
+- Vite
+- React Router
+- CSS
+Backend
+- Node.js
+- Express.js
+- MySQL (mysql2)
+- dotenv
+- cors
+- helmet
+- express-rate-limit
+- express-validator
+Check the frontend and backend package.json files for the exact
+dependency versions used in your copy.
+Database
+Database name: hospital_management
 
-Node.js + Express + MySQL backend, React (Vite) frontend. Three portals share one login page:
+The database uses relational tables, primary keys, foreign keys, SQL
+queries, indexes, and billing/reporting objects.
 
-| Portal | What it does |
-| --- | --- |
-| **Admin** | Dashboard, patients, doctors, departments, appointments, medical records, prescriptions, billing & payments, admissions & rooms, pharmacy inventory |
-| **Doctor** | Own appointments (confirm / complete / cancel), write medical records, write prescriptions |
-| **Patient** | Self-registration, book / reschedule / cancel appointments (live slot availability), records, prescriptions, bills, admissions, profile |
-
-## Setup
-
-### 1. Database
-```bash
-mysql -u root -p < backend/database/schema.sql
-```
-
-### 2. Backend
-```bash
-cd backend
-cp .env.example .env        # then fill in DB_PASSWORD and a long random JWT_SECRET
-npm install
-npm run seed                # creates the admin account + demo data
-npm start                   # http://localhost:5000
-```
-`npm run seed -- --admin` creates only the admin account (no demo data).
-
-### 3. Frontend
-```bash
-cd frontend
-npm install
-npm run dev                 # http://localhost:5174
-```
-`CLIENT_ORIGIN` in `backend/.env` must contain the frontend URL (`http://localhost:5174`).
-
-## Demo logins (created by `npm run seed`) — change after first login
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | admin@carepoint.com | Admin@12345 |
-| Doctor | dr.sharma@carepoint.com | Doctor@12345 |
-| Patient | rahul@example.com | Patient@12345 |
-
-Other doctors: `dr.mehta@`, `dr.verma@`, `dr.rao@carepoint.com` · other patients: `anjali@`, `mohit@example.com`.
-
-## Testing the API
-With the database seeded and the server running:
-```bash
-cd backend && npm run smoke
-```
-Runs ~64 checks across all three roles (auth, access control, CRUD, billing maths, admissions, bookings…).
-
-## Backend additions made while completing the project
-- `POST /api/prescriptions` (doctor) and `GET /api/prescriptions` (admin) — prescriptions could previously only be read.
-- `POST /api/admissions/rooms`, `PUT /api/admissions/rooms/:id` (admin) — rooms could not be created.
-- `GET /api/patients/me`, `PUT /api/patients/me` (patient) — self-service profile.
-- `GET /api/appointments/booked-slots?doctor_id=&date=` — lets the UI grey out taken slots.
-- `DATE` columns now return `YYYY-MM-DD` strings (previously a timezone shift could show the wrong day).
-- Auth middleware rejects tokens of deactivated users; rate limits are configurable (`RATE_LIMIT_MAX`, `AUTH_RATE_LIMIT_MAX`) with a stricter limit on login/register.
-- Dashboard counts only active doctors/patients.
-- `scripts/seed.js`, `scripts/smokeTest.js`.
-
-## Notes
-- Online payment is not part of the backend: payments are recorded by admin at the billing desk; patients can view bills and print them.
-- Doctors' working hours/schedules (`doctor_schedules` table) have no API yet; booking slots are 09:00–17:00, every 30 minutes.
-
-
+Known database objects: - View: vw_patient_billing_summary - Stored
+procedure: sp_get_patient_billing - Function: fn_get_bill_balance -
+Trigger: trg_update_bill_status_after_payment
+Requirements
+- Node.js and npm
+- MySQL Server 8.x
+- Git
+DBMS Concepts Applied
+1. Data modeling: Relational tables and primary/foreign key
+   relationships.
+2. SQL queries: CRUD operations and data retrieval used by
+   application modules.
+3. Procedural database logic: Stored procedure, function, and
+   trigger for billing-related operations.
+4. Optimization and reporting: Indexes and a billing summary view.
+Security
+- Do not commit .env files or credentials.
+- Keep database passwords and JWT secrets private.
+- Use .env.example to document required variables without real
+  secret values.
+- Change any password that has been exposed.
+- Set production CORS origins and credentials securely.
 Project type	Size
 Complete project with node_modules	122.16 MB
 Source code without dependencies	0.48 MB
+Project Structure
+Hospital-Management-System/
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .gitignore
+├── backend/
+│   ├── controllers/
+│   ├── routes/
+│   ├── server.js
+│   ├── package.json
+│   └── .gitignore
+└── README.md
+The exact directory structure may differ slightly by project version.
+Author
+Bhavya 
+B.Tech Computer Science Engineering --- Full Stack Development
+K.R. Mangalam University
+License
+Developed for academic and learning purposes. Add a LICENSE file if
+distributing under a specific open-source license
+
