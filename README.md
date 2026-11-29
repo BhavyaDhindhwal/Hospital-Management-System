@@ -10,8 +10,8 @@ A full-stack Hospital Management System developed as an academic project. It pro
 | Frontend | React + Vite |
 | Backend | Node.js + Express |
 | Database | MySQL |
-| Backend Local URL | http://localhost:5000 |
-| Frontend Local URL | http://localhost:5174 |
+| Backend Deploy URL | https://hospital-management-system-rgj2.onrender.com|
+| Frontend Deploy URL | https://hospital-management-system-gfffgybal.vercel.app/login |
 
 ## Features & Modules
 
